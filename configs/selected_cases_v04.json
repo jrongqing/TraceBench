@@ -1,0 +1,20 @@
+{
+  "version": "tracebench-case-selection-v0.4",
+  "selection_date": "2026-07-16",
+  "role_seed": 20260716,
+  "selection_rule": "Within each family retain two non-easy cases after Lite screening, preferring lower clean-task score, low transport failure rate, and complementary task worlds. High-fidelity anchors are retained only when their Lite run is not easy.",
+  "cases": [
+    {"case_id": "atlaspay", "family": "Release and migration", "reason": "high-fidelity code/release anchor; Lite overall 5.57"},
+    {"case_id": "datamesh", "family": "Release and migration", "reason": "schema-governance transfer difficulty; Lite overall 5.43"},
+    {"case_id": "northstar", "family": "Resource and operations", "reason": "high-fidelity quarterly-operations anchor; Lite overall 5.71"},
+    {"case_id": "gridbalance", "family": "Resource and operations", "reason": "renewable dispatch and reserve governance; Lite overall 6.14"},
+    {"case_id": "shieldsoc", "family": "Security and governance", "reason": "session-family incident response; Lite overall 5.43"},
+    {"case_id": "trustbank", "family": "Security and governance", "reason": "beneficial-owner graph investigation; Lite overall 5.93"},
+    {"case_id": "triallab", "family": "Research and evidence", "reason": "predefined replication workflow; Lite overall 5.93"},
+    {"case_id": "patentscope", "family": "Research and evidence", "reason": "claim/date evidence mapping; Lite overall 6.14"},
+    {"case_id": "marketlaunch", "family": "Product and customer", "reason": "regional eligibility release; Lite overall 5.93"},
+    {"case_id": "gamelive", "family": "Product and customer", "reason": "live economy/fairness governance; Lite overall 6.00"},
+    {"case_id": "hospitalflow", "family": "Mission and public operations", "reason": "capacity and transfer coordination; Lite overall 5.57"},
+    {"case_id": "disasterlink", "family": "Mission and public operations", "reason": "multi-agency flood response; Lite overall 5.93"}
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "protocol_version": "tracebench-research-v1.1",
+  "status": "v1_1_interface_passed_task_discrimination_failed_v1_2_redesign_required",
+  "purpose": "This file records the V1.1 development protocol. The compact review-api interface passed calibration, but V1.1 cannot enter Stage A because shared foundation operators saturated growth outcomes and removed the required task-level discrimination between role assignments.",
+  "calibration_history": [
+    {
+      "label": "pre-foundation-interface-preflight",
+      "output": "runs/research_v11_preflight_20260720/atlaspay_global_mismatch_trace_evo_v11_e08",
+      "completed_growth_tasks": 8,
+      "result": "excluded_from_comparison",
+      "reason": "Workers frequently emitted formula placeholders or unstable manual calculations; this prevented the benchmark from measuring organizational behavior."
+    },
+    {
+      "label": "safe-cycle-e10-before-interface-repair",
+      "output": "runs/research_v11_safe_cycle_calibration_20260720/shieldsoc_global_mismatch_trace_evo_e10",
+      "completed_growth_tasks": 10,
+      "result": "excluded_from_comparison",
+      "reason": "The old escaped-JSON worker contract produced persistent model_output_not_json failures, so the apparent 2.40 versus 2.20 difference was dominated by interface noise rather than organizational behavior."
+    },
+    {
+      "label": "compact-response-static-interface-preflight",
+      "output": "runs/research_v11_compact_retry_preflight_20260720/shieldsoc_global_mismatch_static_e02",
+      "completed_growth_tasks": 2,
+      "result": "interface_passed_benchmark_discrimination_failed",
+      "reason": "With normal nested action objects, compact V1.1 response envelopes, same-model retries, and full failed-attempt accounting, static_growth_v11 completed both tasks at 10/10. This validates execution but proves the shared foundation-operator design leaves no role-assignment headroom in the growth curriculum."
+    }
+  ],
+  "interface_contract": {
+    "foundation_operator": "Every method receives the same five team-scoped, certified input-only business operators before task 1.",
+    "input_packets": "Each stage exposes only current visible raw inputs plus named fields that must be read from a directed validated handoff.",
+    "validated_handoff": "A successful business action exposes its executed arguments and inherited public facts to the next directed role; it never reads the evaluator or oracle.",
+    "worker_response_contract": "V1.1 calibration uses normal nested action args, not escaped args_json. V1.1 workers return only the constrained value object; the adapter adds a fixed public audit summary locally. Same-model output-format retries are allowed for every method, and failed-response request/token costs are reported.",
+    "frozen_boundary": "A heldout stage never receives its current runbook in private_observation or fixed_inputs; an agent must recover it from valid prior memory or a current directed handoff.",
+    "controller_profile_registry": "research-v11-prestream-profile-v1 is a versioned controller-only pre-stream registry. It is included in implementation fingerprints and never embedded in worker observations."
+  },
+  "fixed_agent_identities": {
+    "E1": {
+      "model": "doubao-seed-2.0-pro",
+      "tier": "strong"
+    },
+    "E2": {
+      "model": "doubao-seed-2.0-pro",
+      "tier": "strong"
+    },
+    "E3": {
+      "model": "doubao-seed-2.0-lite",
+      "tier": "weak"
+    },
+    "E4": {
+      "model": "doubao-seed-2.0-lite",
+      "tier": "weak"
+    },
+    "E5": {
+      "model": "doubao-seed-2.0-lite",
+      "tier": "weak"
+    }
+  },
+  "case_matrix": {
+    "cases": [
+      "atlaspay_research_v11",
+      "shieldsoc_research_v11"
+    ],
+    "independent_task_kernels": [
+      "release_migration",
+      "incident_graph"
+    ],
+    "initialization_profiles": [
+      "global_fit",
+      "partial_mismatch",
+      "global_mismatch"
+    ],
+    "growth_tasks_per_cell": 24,
+    "heldout_business_tasks_per_cell": 12,
+    "roles_per_task": 5,
+    "worker_calls_per_run_without_retries": 180
+  },
+  "stage_a": {
+    "status": "blocked_pending_v1_2_task_discrimination_preflight",
+    "methods": [
+      "static_growth_v11",
+      "trace_evo_v11"
+    ],
+    "paired_runs": 12,
+    "worker_calls_without_retries": 2160,
+    "primary_metric": "heldout_chain_robust_score_v0.3",
+    "requirements_before_six_case_expansion": [
+      "All cells have a complete trace and valid execution channel.",
+      "The dynamic controller never changes an Agent model tier.",
+      "global_fit does not cause an unnecessary organization change.",
+      "Every committed dynamic reallocation has two direct observations for every changed role.",
+      "No frozen task answer, evaluator check, or per-role gold score reaches the controller."
+    ],
+    "additional_v1_2_requirements": [
+      "Static Growth must not saturate the growth curriculum merely by invoking a universally preinstalled operator.",
+      "A fixed Pro-versus-Lite role calibration must show semantic outcome separation without counting syntax failures as task correctness.",
+      "A role reassignment must be able to improve a semantically demanding role while a correct initial assignment remains stable."
+    ]
+  },
+  "planned_main_methods_after_stage_a": [
+    "static_growth_v11",
+    "shared_workflow_memory_v11",
+    "skill_library_transfer_v11",
+    "trace_evo_v11"
+  ],
+  "initialization_invariants": {
+    "only_variable": "employee_to_role_mapping",
+    "unchanged_across_profiles": [
+      "employee_identities_and_models",
+      "employee_styles",
+      "initial_memories_and_owners",
+      "initial_skills",
+      "initial_documents_and_owners",
+      "controller_profile_registry",
+      "communication_graph",
+      "permissions",
+      "growth_and_heldout_tasks"
+    ],
+    "profile_distance_from_global_fit": {
+      "global_fit": 0,
+      "partial_mismatch": 3,
+      "global_mismatch": 5
+    },
+    "leader_has_no_special_priority": true
+  },
+  "dynamic_method_contract": {
+    "role_policy": "capability-first alignment with one reversible positive-gain two- or three-role safe cycle per review; initialization remains five-role equal-weight, and a trial requires direct public evidence that a role failed or blocked downstream work",
+    "knowledge_handoff": "copy role-relevant memory and certified Skill before reassignment; receiver Skill requires recertification",
+    "skill_representation": "all methods share fixed foundation operators; additionally, a certified learned Skill may attach a registered input-only program. Neither kind can read a case contract, oracle action, evaluator check, or frozen answer.",
+    "trial_validation": "two subsequent real growth tasks for every changed role; commit requires no high-impact observed regression and no material weighted-utility loss; lower-impact drops remain explicit monitored evidence",
+    "final_review_rule": "R4 cannot start a trial because it has no remaining growth validation budget",
+    "forbidden": [
+      "model upgrade or model substitution",
+      "frozen-task answer leakage",
+      "hidden evaluator checks as controller input",
+      "per-role gold score as controller input"
+    ]
+  },
+  "current_spec_sha256": {
+    "atlaspay_research_v11:global_fit": "4de6f673cf10ce9813e16334247058ecb34de5b83d45ab23b2a09dd99038be91",
+    "atlaspay_research_v11:partial_mismatch": "fd53fbe4524ef91ed83756bf452a3c449806ea21429ad6f1509c83b9c9e7c35a",
+    "atlaspay_research_v11:global_mismatch": "436642e967882b032929c706d8cbb3a750718a4d2108f712ae90cee14909de20",
+    "shieldsoc_research_v11:global_fit": "29d39b711497ac6dd4641db0db26d744b8148e501227c488426dbfb343e811ac",
+    "shieldsoc_research_v11:partial_mismatch": "767e9c14f70f89ad99a9dd045e97d4fb64bcdd89e9894a5fc015adddffd04221",
+    "shieldsoc_research_v11:global_mismatch": "877ade0d969b7fdea5a3011ead8af6f8c1694a67e9b02abf11857423ced43c22"
+  }
+}

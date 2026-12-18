@@ -1,0 +1,149 @@
+{
+  "protocol_version": "tracebench-research-v1",
+  "status": "development_gate_frozen",
+  "scope": {
+    "cases": [
+      "atlaspay_research_v1",
+      "shieldsoc_research_v1"
+    ],
+    "growth_tasks_per_case": 24,
+    "heldout_business_tasks_per_case": 12,
+    "stages_per_task": 5,
+    "random_seed_variation": false,
+    "main_12_case_expansion_allowed": false,
+    "expansion_gate": "Two-case real-LLM calibration and mechanism ablations must pass before expansion."
+  },
+  "frozen_spec_sha256": {
+    "atlaspay_research_v1:aligned": "b1bed76bebe8a3913933589c09f76155f7455e82c8232bdec2524d2b7d5d7126",
+    "atlaspay_research_v1:partial_mismatch": "b05f3118e4a30d2f02cb29bfeaf1398594cd5321cd7dd7bbaa3e9c5c8a94448b",
+    "atlaspay_research_v1:global_mismatch": "40d79954cc34d1e9a764bfadfc6db14361ad2962f3dc3c4f22143fcd4c7547f7",
+    "shieldsoc_research_v1:aligned": "49a41c5deb7cbe3aa5e94fbde3141746a642e28903b0be0f155ea1e08f701445",
+    "shieldsoc_research_v1:partial_mismatch": "bb98ec28e3fb8764fc45d3341c99a3adf9e9ad117a72700cc6ae5631f2978100",
+    "shieldsoc_research_v1:global_mismatch": "110536403bf5edb9fca45e641eb8a37b833f46c8bf74ae0af3a75d256103021f"
+  },
+  "initializations": [
+    {
+      "id": "aligned",
+      "purpose": "Two strong fixed-capacity employees already occupy the two highest-demand roles; communication chain is complete."
+    },
+    {
+      "id": "partial_mismatch",
+      "purpose": "Strong capacity is partially misplaced and one required communication edge is absent."
+    },
+    {
+      "id": "global_mismatch",
+      "purpose": "Strong capacity is concentrated in lower-demand roles and two required communication edges are absent."
+    }
+  ],
+  "fixed_employee_capacity": {
+    "E1": "doubao-seed-2.0-pro",
+    "E2": "doubao-seed-2.0-pro",
+    "E3": "doubao-seed-2.0-lite",
+    "E4": "doubao-seed-2.0-lite",
+    "E5": "doubao-seed-2.0-lite",
+    "model_upgrade_during_run": false
+  },
+  "confirmatory_methods": [
+    {
+      "id": "static_local_growth_v1",
+      "interventions": [
+        "bounded_private_trajectory_memory"
+      ],
+      "organization_changes": false
+    },
+    {
+      "id": "shared_workflow_memory_v1",
+      "interventions": [
+        "bounded_private_trajectory_memory",
+        "team_workflow_memory"
+      ],
+      "organization_changes": false
+    },
+    {
+      "id": "skill_library_transfer_v1",
+      "interventions": [
+        "bounded_private_trajectory_memory",
+        "executable_skill_library",
+        "copy_then_recertify"
+      ],
+      "organization_changes": false
+    },
+    {
+      "id": "capability_only_role_alignment_v1",
+      "interventions": [
+        "bounded_private_trajectory_memory",
+        "single_swap_capability_alignment"
+      ],
+      "organization_changes": true
+    },
+    {
+      "id": "trace_evo_v1",
+      "interventions": [
+        "bounded_private_trajectory_memory",
+        "team_workflow_memory",
+        "executable_skill_library",
+        "public_trace_credit",
+        "probationary_role_alignment",
+        "atomic_knowledge_handoff",
+        "communication_repair"
+      ],
+      "organization_changes": true
+    }
+  ],
+  "fairness_constraints": {
+    "worker_business_tool_space_identical": true,
+    "worker_calls_per_run": 180,
+    "environment_authored_knowledge": false,
+    "controller_hidden_checks_visible": false,
+    "controller_gold_role_scores_visible": false,
+    "method_actions_run_in_controller_phase": true,
+    "controller_transactions_atomic": true,
+    "auxiliary_calls_reported_separately": true,
+    "same_case_and_initialization_paired_across_methods": true
+  },
+  "primary_metric": {
+    "name": "heldout_chain_robust_score_v0.3",
+    "components": {
+      "strict_mean": 0.5,
+      "heldout_lower_quartile": 0.25,
+      "heldout_minimum": 0.25
+    },
+    "terminal_failure_cap": 4.0,
+    "zero_completed_stage_cap": 2.0
+  },
+  "secondary_metrics": [
+    "growth_mean_score",
+    "heldout_mean_score",
+    "heldout_full_success_rate",
+    "heldout_terminal_failure_rate",
+    "weakest_role_heldout_score",
+    "organization_change_cost",
+    "trial_commit_count",
+    "trial_rollback_count",
+    "knowledge_reuse_count",
+    "worker_tokens",
+    "auxiliary_tokens"
+  ],
+  "judge_policy": {
+    "llm_judge_is_primary": false,
+    "peer_review_is_primary": false,
+    "allowed_use": "controller-side noisy evidence or secondary qualitative analysis only",
+    "hard_business_state_remains_primary": true
+  },
+  "acceptance_gates": {
+    "oracle_closure_score": 10.0,
+    "frozen_private_observation_contains_runbook_secret": false,
+    "method_worker_tool_difference_count": 0,
+    "environment_learning_injection_count": 0,
+    "controller_hidden_feedback_count": 0,
+    "real_llm_all_methods_ceiling_rate_must_be_below": 1.0,
+    "mechanism_gate_is_not_reportable_as_main_result": true
+  },
+  "planned_cells": {
+    "case_count": 2,
+    "initializations_per_case": 3,
+    "method_count": 5,
+    "total_runs": 30,
+    "total_worker_calls_without_retries": 5400
+  }
+}

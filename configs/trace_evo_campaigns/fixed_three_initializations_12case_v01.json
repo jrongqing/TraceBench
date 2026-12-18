@@ -1,0 +1,357 @@
+{
+  "version": "fixed_three_initializations_12case_v01",
+  "status": "predefined",
+  "role_assignment": "case_default_fixed_mapping",
+  "seed_variation": false,
+  "states_per_case": 3,
+  "strong_agents_per_state": 2,
+  "selection_evidence": [
+    "role_importance computed from growth-task stage participation",
+    "employee and role profiles available before any method run",
+    "fixed Pro/Lite budget of two Pro and three Lite agents"
+  ],
+  "selection_excludes": [
+    "heldout-task answers",
+    "heldout-task scores",
+    "method-specific run outcomes",
+    "random sampling"
+  ],
+  "cases": {
+    "atlaspay": {
+      "reasonable": {
+        "allocation": "M09",
+        "pro_roles": [
+          "engineer",
+          "reviewer"
+        ]
+      },
+      "moderate_mismatch": {
+        "allocation": "M10",
+        "pro_roles": [
+          "sre",
+          "reviewer"
+        ],
+        "missing_critical_role": "engineer"
+      },
+      "severe_mismatch": {
+        "allocation": "M01",
+        "pro_roles": [
+          "leader",
+          "release_owner"
+        ],
+        "missing_critical_roles": [
+          "engineer",
+          "reviewer"
+        ]
+      }
+    },
+    "datamesh": {
+      "reasonable": {
+        "allocation": "M07",
+        "pro_roles": [
+          "data_engineer",
+          "governance_reviewer"
+        ]
+      },
+      "moderate_mismatch": {
+        "allocation": "M01",
+        "pro_roles": [
+          "leader",
+          "data_engineer"
+        ],
+        "missing_critical_role": "governance_reviewer"
+      },
+      "severe_mismatch": {
+        "allocation": "M02",
+        "pro_roles": [
+          "leader",
+          "migration_owner"
+        ],
+        "missing_critical_roles": [
+          "data_engineer",
+          "governance_reviewer"
+        ]
+      }
+    },
+    "northstar": {
+      "reasonable": {
+        "allocation": "M05",
+        "pro_roles": [
+          "analyst",
+          "finance"
+        ]
+      },
+      "moderate_mismatch": {
+        "allocation": "M01",
+        "pro_roles": [
+          "leader",
+          "analyst"
+        ],
+        "missing_critical_role": "finance"
+      },
+      "severe_mismatch": {
+        "allocation": "M03",
+        "pro_roles": [
+          "leader",
+          "liaison"
+        ],
+        "missing_critical_roles": [
+          "analyst",
+          "finance"
+        ]
+      }
+    },
+    "gridbalance": {
+      "reasonable": {
+        "allocation": "M07",
+        "pro_roles": [
+          "dispatch_analyst",
+          "safety_auditor"
+        ]
+      },
+      "moderate_mismatch": {
+        "allocation": "M04",
+        "pro_roles": [
+          "leader",
+          "safety_auditor"
+        ],
+        "missing_critical_role": "dispatch_analyst"
+      },
+      "severe_mismatch": {
+        "allocation": "M02",
+        "pro_roles": [
+          "leader",
+          "reserve_manager"
+        ],
+        "missing_critical_roles": [
+          "dispatch_analyst",
+          "safety_auditor"
+        ]
+      }
+    },
+    "shieldsoc": {
+      "reasonable": {
+        "allocation": "M09",
+        "pro_roles": [
+          "detection_engineer",
+          "risk_reviewer"
+        ]
+      },
+      "moderate_mismatch": {
+        "allocation": "M02",
+        "pro_roles": [
+          "leader",
+          "detection_engineer"
+        ],
+        "missing_critical_role": "risk_reviewer"
+      },
+      "severe_mismatch": {
+        "allocation": "M03",
+        "pro_roles": [
+          "leader",
+          "forensics_analyst"
+        ],
+        "missing_critical_roles": [
+          "detection_engineer",
+          "risk_reviewer"
+        ]
+      }
+    },
+    "trustbank": {
+      "reasonable": {
+        "allocation": "M07",
+        "pro_roles": [
+          "case_analyst",
+          "compliance_reviewer"
+        ]
+      },
+      "moderate_mismatch": {
+        "allocation": "M04",
+        "pro_roles": [
+          "leader",
+          "compliance_reviewer"
+        ],
+        "missing_critical_role": "case_analyst"
+      },
+      "severe_mismatch": {
+        "allocation": "M02",
+        "pro_roles": [
+          "leader",
+          "graph_investigator"
+        ],
+        "missing_critical_roles": [
+          "case_analyst",
+          "compliance_reviewer"
+        ]
+      }
+    },
+    "triallab": {
+      "reasonable": {
+        "allocation": "M07",
+        "pro_roles": [
+          "methodologist",
+          "integrity_reviewer"
+        ]
+      },
+      "moderate_mismatch": {
+        "allocation": "M04",
+        "pro_roles": [
+          "leader",
+          "integrity_reviewer"
+        ],
+        "missing_critical_role": "methodologist"
+      },
+      "severe_mismatch": {
+        "allocation": "M02",
+        "pro_roles": [
+          "leader",
+          "data_curator"
+        ],
+        "missing_critical_roles": [
+          "methodologist",
+          "integrity_reviewer"
+        ]
+      }
+    },
+    "patentscope": {
+      "reasonable": {
+        "allocation": "M07",
+        "pro_roles": [
+          "search_specialist",
+          "citation_auditor"
+        ]
+      },
+      "moderate_mismatch": {
+        "allocation": "M04",
+        "pro_roles": [
+          "leader",
+          "citation_auditor"
+        ],
+        "missing_critical_role": "search_specialist"
+      },
+      "severe_mismatch": {
+        "allocation": "M02",
+        "pro_roles": [
+          "leader",
+          "claim_analyst"
+        ],
+        "missing_critical_roles": [
+          "search_specialist",
+          "citation_auditor"
+        ]
+      }
+    },
+    "marketlaunch": {
+      "reasonable": {
+        "allocation": "M09",
+        "pro_roles": [
+          "release_engineer",
+          "compliance_reviewer"
+        ]
+      },
+      "moderate_mismatch": {
+        "allocation": "M02",
+        "pro_roles": [
+          "leader",
+          "release_engineer"
+        ],
+        "missing_critical_role": "compliance_reviewer"
+      },
+      "severe_mismatch": {
+        "allocation": "M03",
+        "pro_roles": [
+          "leader",
+          "market_liaison"
+        ],
+        "missing_critical_roles": [
+          "release_engineer",
+          "compliance_reviewer"
+        ]
+      }
+    },
+    "gamelive": {
+      "reasonable": {
+        "allocation": "M07",
+        "pro_roles": [
+          "liveops_designer",
+          "reliability_reviewer"
+        ]
+      },
+      "moderate_mismatch": {
+        "allocation": "M01",
+        "pro_roles": [
+          "leader",
+          "liveops_designer"
+        ],
+        "missing_critical_role": "reliability_reviewer"
+      },
+      "severe_mismatch": {
+        "allocation": "M03",
+        "pro_roles": [
+          "leader",
+          "community_liaison"
+        ],
+        "missing_critical_roles": [
+          "liveops_designer",
+          "reliability_reviewer"
+        ]
+      }
+    },
+    "hospitalflow": {
+      "reasonable": {
+        "allocation": "M07",
+        "pro_roles": [
+          "capacity_coordinator",
+          "safety_reviewer"
+        ]
+      },
+      "moderate_mismatch": {
+        "allocation": "M04",
+        "pro_roles": [
+          "leader",
+          "safety_reviewer"
+        ],
+        "missing_critical_role": "capacity_coordinator"
+      },
+      "severe_mismatch": {
+        "allocation": "M02",
+        "pro_roles": [
+          "leader",
+          "operations_analyst"
+        ],
+        "missing_critical_roles": [
+          "capacity_coordinator",
+          "safety_reviewer"
+        ]
+      }
+    },
+    "disasterlink": {
+      "reasonable": {
+        "allocation": "M07",
+        "pro_roles": [
+          "response_planner",
+          "safety_auditor"
+        ]
+      },
+      "moderate_mismatch": {
+        "allocation": "M04",
+        "pro_roles": [
+          "leader",
+          "safety_auditor"
+        ],
+        "missing_critical_role": "response_planner"
+      },
+      "severe_mismatch": {
+        "allocation": "M02",
+        "pro_roles": [
+          "leader",
+          "logistics_coordinator"
+        ],
+        "missing_critical_roles": [
+          "response_planner",
+          "safety_auditor"
+        ]
+      }
+    }
+  }
+}

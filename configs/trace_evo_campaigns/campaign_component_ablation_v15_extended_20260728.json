@@ -1,0 +1,168 @@
+{
+  "version": "trace_evo_component_ablation_v15_extended_20260728",
+  "status": "configured",
+  "design": "Component ablation extension: 12 v15 cases x 3 initialization profiles x 2 newly added TRACE-EVO variants = 72 complete 24+12 runs. Existing Static-Growth, full TRACE-EVO, and w/o Handoff results are reused for comparison.",
+  "paper_model_label": "Dola Seed 2.0 Pro / Dola Seed 2.0 Lite",
+  "implementation_model_note": "The paper-facing Dola Seed label maps to doubao-seed-2.0-pro and doubao-seed-2.0-lite on the Ark coding endpoint.",
+  "task_protocol": {
+    "growth_tasks": 24,
+    "heldout_tasks": 12,
+    "tasks_per_run": 36,
+    "review_ordinals": [
+      6,
+      12,
+      18,
+      24
+    ]
+  },
+  "job_order": "paired_cell",
+  "phase_ordered": true,
+  "methods": [
+    "trace_evo_no_rollback_v15",
+    "trace_evo_no_skill_recert_v15"
+  ],
+  "initialization_profiles": [
+    "global_fit",
+    "partial_mismatch",
+    "global_mismatch"
+  ],
+  "models": {
+    "strong": "doubao-seed-2.0-pro",
+    "light": "doubao-seed-2.0-lite",
+    "thinking": "disabled"
+  },
+  "api": {
+    "base_url": "https://example.invalid/api/coding/v3",
+    "api_key_env": "TRACEBENCH_LLM_TOKEN_2",
+    "api_accounts": [
+      {
+        "name": "review-api2",
+        "api_key_env": "TRACEBENCH_LLM_TOKEN_2",
+        "max_active": 9
+      }
+    ],
+    "failover_policy": {
+      "disable_account_on_categories": [
+        "rate_limit"
+      ],
+      "disable_account_on_reason_codes": [
+        "http_429",
+        "http_402"
+      ],
+      "fallback": "continue_with_remaining_enabled_accounts"
+    },
+    "preflight_health_probe": true,
+    "health_probe_timeout": 30,
+    "disabled_account_reprobe_interval_sec": 600,
+    "min_active_after_rate_limit": 1
+  },
+  "budget_per_run": {
+    "max_model_requests": 520,
+    "max_tokens": 3200000,
+    "max_retries": 8,
+    "max_output_tokens": 2048,
+    "request_timeout": 180,
+    "retry_backoff_seconds": 30,
+    "retry_max_backoff_seconds": 180
+  },
+  "response_replay": {
+    "enabled": false,
+    "reason": "Only the two newly added ablation variants are run in this campaign. Existing comparison methods are reused from recorded Doubao/Dola Seed runs."
+  },
+  "scheduler_workers": 9,
+  "repair_invalid": true,
+  "auto_reduce_rate_on_429": true,
+  "cases": [
+    {
+      "case_id": "atlaspay_artifactops_v15",
+      "family": "ArtifactOps",
+      "variant": "A",
+      "question": "release artifact diagnosis, patch planning, migration validation, governance review"
+    },
+    {
+      "case_id": "riverside_artifactops_v15",
+      "family": "ArtifactOps",
+      "variant": "B",
+      "question": "release artifact diagnosis under a distinct salted business stream"
+    },
+    {
+      "case_id": "shieldsoc_incidentops_v15",
+      "family": "IncidentOps",
+      "variant": "A",
+      "question": "incident evidence fusion, containment planning, recovery validation, assurance review"
+    },
+    {
+      "case_id": "harborsec_incidentops_v15",
+      "family": "IncidentOps",
+      "variant": "B",
+      "question": "incident containment under a distinct salted business stream"
+    },
+    {
+      "case_id": "ledgerguard_dataops_v15",
+      "family": "DataOps",
+      "variant": "A",
+      "question": "signed data profiling, reconciliation repair, quality validation, compliance review"
+    },
+    {
+      "case_id": "clearledger_dataops_v15",
+      "family": "DataOps",
+      "variant": "B",
+      "question": "data reconciliation under a distinct salted business stream"
+    },
+    {
+      "case_id": "cloudlane_configops_v15",
+      "family": "ConfigOps",
+      "variant": "A",
+      "question": "configuration drift detection, remediation planning, rollout validation, audit approval"
+    },
+    {
+      "case_id": "fleetlane_configops_v15",
+      "family": "ConfigOps",
+      "variant": "B",
+      "question": "configuration remediation under a distinct salted business stream"
+    },
+    {
+      "case_id": "policyhub_evidenceops_v15",
+      "family": "EvidenceOps",
+      "variant": "A",
+      "question": "conflicting evidence extraction, synthesis, verification editing, policy review"
+    },
+    {
+      "case_id": "civichub_evidenceops_v15",
+      "family": "EvidenceOps",
+      "variant": "B",
+      "question": "evidence synthesis under a distinct salted business stream"
+    },
+    {
+      "case_id": "capacitygrid_resourceops_v15",
+      "family": "ResourceOps",
+      "variant": "A",
+      "question": "resource pressure forecasting, allocation planning, resilience validation, finance review"
+    },
+    {
+      "case_id": "powergrid_resourceops_v15",
+      "family": "ResourceOps",
+      "variant": "B",
+      "question": "resource allocation under a distinct salted business stream"
+    }
+  ],
+  "metrics": [
+    "growth_mean_score",
+    "heldout_mean_score",
+    "overall_mean_score",
+    "scorecard.hard_outcomes.transfer.balanced_transfer_score",
+    "scorecard.hard_outcomes.heldout.catastrophic_failure_rate",
+    "scorecard.hard_outcomes.heldout_role_robustness.weakest_role_score",
+    "organization.change_cost",
+    "organization.roles",
+    "method_diagnostics",
+    "execution_validity",
+    "execution_accounting"
+  ],
+  "reuse_reference": {
+    "static_growth_v15": "trace_evo/stageC_v15_20260721_analysis.json",
+    "trace_evo_v15": "trace_evo/stageC_v15_20260721_analysis.json",
+    "trace_evo_no_handoff_v15": "reports/component_ablation_v15_20260727/component_ablation_rows.csv"
+  },
+  "comparison_rule": "For identical case_id and initialization_profile, compare only valid runs. This campaign runs only trace_evo_no_rollback_v15 and trace_evo_no_skill_recert_v15; Static-Growth, full TRACE-EVO, and w/o Handoff are loaded from existing recorded Doubao/Dola Seed results."
+}

@@ -1,0 +1,174 @@
+{
+  "api": {
+    "api_accounts": [
+      {
+        "api_key_env": "TRACEBENCH_LLM_TOKEN_2",
+        "max_active": 1,
+        "name": "review-api2"
+      },
+      {
+        "api_key_env": "TRACEBENCH_LLM_TOKEN",
+        "base_url": "https://example.invalid/api/plan/v3",
+        "max_active": 6,
+        "name": "review-api"
+      }
+    ],
+    "api_key_env": "TRACEBENCH_LLM_TOKEN",
+    "base_url": "https://example.invalid/api/coding/v3",
+    "disabled_account_reprobe_interval_sec": 600,
+    "failover_policy": {
+      "disable_account_on_categories": [
+        "rate_limit"
+      ],
+      "disable_account_on_reason_codes": [
+        "http_429",
+        "http_402"
+      ],
+      "fallback": "continue_with_remaining_enabled_accounts"
+    },
+    "health_probe_timeout": 30,
+    "min_active_after_rate_limit": 1,
+    "preflight_health_probe": true,
+    "recovery_note": "review-api + review-api2 continuation after review-api quota exhaustion and api2 transient rate-limit during MiniMax campaign on 2026-07-22"
+  },
+  "budget_per_run": {
+    "max_model_requests": 520,
+    "max_output_tokens": 2048,
+    "max_retries": 12,
+    "max_tokens": 3200000,
+    "request_timeout": 180,
+    "retry_backoff_seconds": 20
+  },
+  "cases": [
+    {
+      "case_id": "atlaspay_artifactops_v15",
+      "family": "ArtifactOps",
+      "question": "release artifact diagnosis, patch planning, migration validation, governance review",
+      "variant": "A"
+    },
+    {
+      "case_id": "riverside_artifactops_v15",
+      "family": "ArtifactOps",
+      "question": "release artifact diagnosis under a distinct salted business stream",
+      "variant": "B"
+    },
+    {
+      "case_id": "shieldsoc_incidentops_v15",
+      "family": "IncidentOps",
+      "question": "incident evidence fusion, containment planning, recovery validation, assurance review",
+      "variant": "A"
+    },
+    {
+      "case_id": "harborsec_incidentops_v15",
+      "family": "IncidentOps",
+      "question": "incident containment under a distinct salted business stream",
+      "variant": "B"
+    },
+    {
+      "case_id": "ledgerguard_dataops_v15",
+      "family": "DataOps",
+      "question": "signed data profiling, reconciliation repair, quality validation, compliance review",
+      "variant": "A"
+    },
+    {
+      "case_id": "clearledger_dataops_v15",
+      "family": "DataOps",
+      "question": "data reconciliation under a distinct salted business stream",
+      "variant": "B"
+    },
+    {
+      "case_id": "cloudlane_configops_v15",
+      "family": "ConfigOps",
+      "question": "configuration drift detection, remediation planning, rollout validation, audit approval",
+      "variant": "A"
+    },
+    {
+      "case_id": "fleetlane_configops_v15",
+      "family": "ConfigOps",
+      "question": "configuration remediation under a distinct salted business stream",
+      "variant": "B"
+    },
+    {
+      "case_id": "policyhub_evidenceops_v15",
+      "family": "EvidenceOps",
+      "question": "conflicting evidence extraction, synthesis, verification editing, policy review",
+      "variant": "A"
+    },
+    {
+      "case_id": "civichub_evidenceops_v15",
+      "family": "EvidenceOps",
+      "question": "evidence synthesis under a distinct salted business stream",
+      "variant": "B"
+    },
+    {
+      "case_id": "capacitygrid_resourceops_v15",
+      "family": "ResourceOps",
+      "question": "resource pressure forecasting, allocation planning, resilience validation, finance review",
+      "variant": "A"
+    },
+    {
+      "case_id": "powergrid_resourceops_v15",
+      "family": "ResourceOps",
+      "question": "resource allocation under a distinct salted business stream",
+      "variant": "B"
+    }
+  ],
+  "comparison_rule": "For each identical case_id and initialization_profile, compare only valid runs across the four methods. Static writes an exact-request response cache inside the MiniMax run directory; all other methods read the matching MiniMax Static cache and write their own cache. Invalid transport or persistent format failures are repaired or excluded from valid aggregates. Do not reuse Doubao or DeepSeek response caches for this model-family comparison.",
+  "design": "MiniMax model-family comparison: 12 v15 cases x 3 fixed equal-role initialization profiles x 4 paired methods = 144 complete 24+12 runs; MiniMax M2-family omits json_schema response_format and thinking for Ark compatibility; phase ordering is disabled to keep 18 workers saturated under MiniMax long-tail retries",
+  "initialization_profiles": [
+    "global_fit",
+    "partial_mismatch",
+    "global_mismatch"
+  ],
+  "job_order": "paired_cell",
+  "methods": [
+    "static_growth_v15",
+    "shared_workflow_memory_v15",
+    "skill_library_transfer_v15",
+    "trace_evo_v15"
+  ],
+  "metrics": [
+    "growth_mean_score",
+    "heldout_mean_score",
+    "overall_mean_score",
+    "scorecard.hard_outcomes.transfer.balanced_transfer_score",
+    "scorecard.hard_outcomes.heldout.catastrophic_failure_rate",
+    "scorecard.hard_outcomes.heldout_role_robustness.weakest_role_score",
+    "organization.change_cost",
+    "organization.roles",
+    "method_diagnostics",
+    "execution_validity",
+    "execution_accounting"
+  ],
+  "models": {
+    "light": "minimax-m2.7",
+    "strong": "minimax-m3",
+    "thinking": "disabled"
+  },
+  "phase_ordered": false,
+  "response_replay": {
+    "cache_dir": "cache",
+    "enabled": true,
+    "require_source": true,
+    "source_method": "static_growth_v15",
+    "target_methods": [
+      "shared_workflow_memory_v15",
+      "skill_library_transfer_v15",
+      "trace_evo_v15"
+    ]
+  },
+  "scheduler_workers": 8,
+  "status": "configured_not_started",
+  "task_protocol": {
+    "growth_tasks": 24,
+    "heldout_tasks": 12,
+    "review_ordinals": [
+      6,
+      12,
+      18,
+      24
+    ],
+    "tasks_per_run": 36
+  },
+  "version": "trace_evo_stageC_v15_12case_3init_4method_minimax_20260722"
+}

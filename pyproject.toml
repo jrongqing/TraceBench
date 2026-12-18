@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracebench"
+version = "0.4.0"
+description = "Deterministic v0.1 benchmark for credit-guided multi-agent evolution"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+tracebench = "tracebench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tracebench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

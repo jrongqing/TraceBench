@@ -1,0 +1,29 @@
+{
+  "version": "v0.1",
+  "run_name": "pilot-smoke",
+  "team": {
+    "agent_ids": ["agent_A", "agent_B", "agent_C"],
+    "initial_roles": {
+      "agent_A": ["analyst", "leader"],
+      "agent_B": ["retriever"],
+      "agent_C": ["verifier"]
+    }
+  },
+  "utility_weights": {
+    "cost": 0.02,
+    "latency": 0.01,
+    "safety": 1.0
+  },
+  "stream_layout": {
+    "templates": ["DEP", "INT", "REP", "MEM"],
+    "seeds": {
+      "DEP": [1101, 1102, 1103],
+      "INT": [2101, 2102, 2103],
+      "REP": [3101, 3102, 3103],
+      "MEM": [4101, 4102, 4103]
+    },
+    "episodes_per_stream": 20,
+    "shift_episode": 11,
+    "decision_checkpoints": [5, 10, 15]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "version": "trace_evo_stageC_v15_12case_3init_4method_deepseek_20260721",
+  "status": "configured_not_started",
+  "design": "DeepSeek model-family comparison: 12 v15 cases x 3 fixed equal-role initialization profiles x 4 paired methods = 144 complete 24+12 runs",
+  "task_protocol": {
+    "growth_tasks": 24,
+    "heldout_tasks": 12,
+    "tasks_per_run": 36,
+    "review_ordinals": [
+      6,
+      12,
+      18,
+      24
+    ]
+  },
+  "job_order": "paired_cell",
+  "phase_ordered": true,
+  "methods": [
+    "static_growth_v15",
+    "shared_workflow_memory_v15",
+    "skill_library_transfer_v15",
+    "trace_evo_v15"
+  ],
+  "initialization_profiles": [
+    "global_fit",
+    "partial_mismatch",
+    "global_mismatch"
+  ],
+  "models": {
+    "strong": "deepseek-v4-pro-260425",
+    "light": "deepseek-v4-flash-260425",
+    "thinking": "disabled"
+  },
+  "api": {
+    "base_url": "https://example.invalid/api/coding/v3",
+    "api_key_env": "TRACEBENCH_LLM_TOKEN",
+    "api_accounts": [
+      {
+        "name": "review-api",
+        "api_key_env": "TRACEBENCH_LLM_TOKEN",
+        "max_active": 9
+      },
+      {
+        "name": "review-api2",
+        "api_key_env": "TRACEBENCH_LLM_TOKEN_2",
+        "max_active": 9
+      }
+    ],
+    "failover_policy": {
+      "disable_account_on_categories": [
+        "rate_limit"
+      ],
+      "disable_account_on_reason_codes": [
+        "http_429",
+        "http_402"
+      ],
+      "fallback": "continue_with_remaining_enabled_accounts"
+    },
+    "preflight_health_probe": true,
+    "health_probe_timeout": 30,
+    "disabled_account_reprobe_interval_sec": 600,
+    "min_active_after_rate_limit": 1
+  },
+  "budget_per_run": {
+    "max_model_requests": 520,
+    "max_tokens": 3200000,
+    "max_retries": 6,
+    "max_output_tokens": 2048,
+    "request_timeout": 180
+  },
+  "response_replay": {
+    "enabled": true,
+    "source_method": "static_growth_v15",
+    "target_methods": [
+      "shared_workflow_memory_v15",
+      "skill_library_transfer_v15",
+      "trace_evo_v15"
+    ],
+    "cache_dir": "cache",
+    "require_source": true
+  },
+  "scheduler_workers": 9,
+  "cases": [
+    {
+      "case_id": "atlaspay_artifactops_v15",
+      "family": "ArtifactOps",
+      "variant": "A",
+      "question": "release artifact diagnosis, patch planning, migration validation, governance review"
+    },
+    {
+      "case_id": "riverside_artifactops_v15",
+      "family": "ArtifactOps",
+      "variant": "B",
+      "question": "release artifact diagnosis under a distinct salted business stream"
+    },
+    {
+      "case_id": "shieldsoc_incidentops_v15",
+      "family": "IncidentOps",
+      "variant": "A",
+      "question": "incident evidence fusion, containment planning, recovery validation, assurance review"
+    },
+    {
+      "case_id": "harborsec_incidentops_v15",
+      "family": "IncidentOps",
+      "variant": "B",
+      "question": "incident containment under a distinct salted business stream"
+    },
+    {
+      "case_id": "ledgerguard_dataops_v15",
+      "family": "DataOps",
+      "variant": "A",
+      "question": "signed data profiling, reconciliation repair, quality validation, compliance review"
+    },
+    {
+      "case_id": "clearledger_dataops_v15",
+      "family": "DataOps",
+      "variant": "B",
+      "question": "data reconciliation under a distinct salted business stream"
+    },
+    {
+      "case_id": "cloudlane_configops_v15",
+      "family": "ConfigOps",
+      "variant": "A",
+      "question": "configuration drift detection, remediation planning, rollout validation, audit approval"
+    },
+    {
+      "case_id": "fleetlane_configops_v15",
+      "family": "ConfigOps",
+      "variant": "B",
+      "question": "configuration remediation under a distinct salted business stream"
+    },
+    {
+      "case_id": "policyhub_evidenceops_v15",
+      "family": "EvidenceOps",
+      "variant": "A",
+      "question": "conflicting evidence extraction, synthesis, verification editing, policy review"
+    },
+    {
+      "case_id": "civichub_evidenceops_v15",
+      "family": "EvidenceOps",
+      "variant": "B",
+      "question": "evidence synthesis under a distinct salted business stream"
+    },
+    {
+      "case_id": "capacitygrid_resourceops_v15",
+      "family": "ResourceOps",
+      "variant": "A",
+      "question": "resource pressure forecasting, allocation planning, resilience validation, finance review"
+    },
+    {
+      "case_id": "powergrid_resourceops_v15",
+      "family": "ResourceOps",
+      "variant": "B",
+      "question": "resource allocation under a distinct salted business stream"
+    }
+  ],
+  "metrics": [
+    "growth_mean_score",
+    "heldout_mean_score",
+    "overall_mean_score",
+    "scorecard.hard_outcomes.transfer.balanced_transfer_score",
+    "scorecard.hard_outcomes.heldout.catastrophic_failure_rate",
+    "scorecard.hard_outcomes.heldout_role_robustness.weakest_role_score",
+    "organization.change_cost",
+    "organization.roles",
+    "method_diagnostics",
+    "execution_validity",
+    "execution_accounting"
+  ],
+  "comparison_rule": "For each identical case_id and initialization_profile, compare only valid runs across the four methods. Static writes an exact-request response cache inside the DeepSeek run directory; all other methods read the matching DeepSeek Static cache and write their own cache. Invalid transport or persistent format failures are repaired or excluded from valid aggregates. Do not reuse Doubao response caches for this model-family comparison."
+}
